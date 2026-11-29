@@ -5,6 +5,8 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Questions } from "@/components/book";
 import { CopyCard } from "@/components/copy-card";
+import { FounderShort } from "@/components/founder-short";
+import { Press } from "@/components/press";
 
 const title = "Книга «Тетрадь в клетку» — Айбар Абилов и Каныш Абилов";
 const description =
@@ -73,6 +75,10 @@ export default function BookPage() {
             </div>
             <div className="buy__pay">
               <CopyCard card={bookPayment.card} holder={bookPayment.holder} />
+              <p className="small buy__note">
+                Из-за пропажи денег со счётов юридических лиц в Казахстане мы временно не можем
+                принимать оплату на юридический счёт.
+              </p>
               <a href={bookReceiptUrl} target="_blank" rel="noopener noreferrer" className="pill">
                 Выслать чек
               </a>
@@ -85,6 +91,9 @@ export default function BookPage() {
             <Questions />
           </div>
         </section>
+
+        <FounderShort />
+        <Press linked={false} />
 
         <section className="section section--deep">
           <div className="wrap bookend">

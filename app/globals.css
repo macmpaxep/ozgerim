@@ -1163,7 +1163,8 @@ a:hover .photo img,
 }
 .buy {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 420px) minmax(0, 460px);
+  justify-content: center;
   gap: clamp(32px, 6vw, 96px);
   align-items: center;
 }
@@ -1197,10 +1198,30 @@ a:hover .photo img,
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.paycard__label {
+  margin-top: 24px;
+}
+.paycard__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 6px;
+}
 .paycard__holder {
-  margin-top: 8px;
-  color: var(--text);
+  color: var(--ink);
   letter-spacing: 0.06em;
+}
+.paycard__copy--ghost {
+  margin-top: 0;
+  background: var(--soft);
+  color: var(--ink);
+}
+.paycard__copy--ghost:hover {
+  background: #e7ecee;
+}
+.buy__note {
+  max-width: 460px;
 }
 .paycard__copy {
   display: inline-flex;
@@ -1243,4 +1264,37 @@ a:hover .photo img,
 }
 .buy__pay .pill:hover {
   background: #eef2f4;
+}
+
+/* /book: short author block and static media cards */
+.fshort {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 520px);
+  justify-content: center;
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+}
+.fshort__photo {
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+}
+@media (max-width: 860px) {
+  .fshort {
+    grid-template-columns: minmax(0, 520px);
+  }
+  .fshort__photo {
+    width: min(100%, 240px);
+    margin-inline: auto;
+  }
+}
+.press__item--static {
+  cursor: default;
+}
+.paycard .paycard__copy--ghost {
+  margin-top: 0;
+  background: var(--soft);
+  color: var(--ink);
+}
+.paycard .paycard__copy--ghost:hover {
+  background: #e7ecee;
 }
