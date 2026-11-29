@@ -99,6 +99,14 @@ export const media = [
   },
 ];
 
+// Со-автор книги. Описание — только подтверждённые факты; допишите настоящие данные.
+export const coauthor = {
+  name: "Каныш Абилов",
+  roles: ["Со-автор книги «Тетрадь в клетку»"],
+  photo: "/images/kanysh.webp",
+  text: "Со-автор романа-дневника «Тетрадь в клетку», изданного Özgerim.",
+};
+
 export const bookPrice = "9 900 ₸";
 export const bookPayment = { card: "5357705450689445", holder: "AIBAR ABILOV" };
 export const bookReceiptUrl = `https://wa.me/77753928056?text=${encodeURIComponent("Хочу выслать чек за покупку книги")}`;

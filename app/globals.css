@@ -1269,22 +1269,32 @@ a:hover .photo img,
 /* /book: short author block and static media cards */
 .fshort {
   display: grid;
-  grid-template-columns: minmax(0, 320px) minmax(0, 520px);
+  grid-template-columns: repeat(2, minmax(0, 440px));
   justify-content: center;
-  align-items: center;
-  gap: clamp(32px, 6vw, 88px);
+  align-items: start;
+  gap: clamp(32px, 6vw, 96px);
 }
-.fshort__photo {
+.fperson {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fperson__photo {
+  width: min(100%, 320px);
   aspect-ratio: 4 / 5;
   border-radius: 6px;
+  margin-bottom: 16px;
+}
+.fperson .roles {
+  margin-top: 4px;
+}
+.fperson .body {
+  margin-top: 16px;
 }
 @media (max-width: 860px) {
   .fshort {
-    grid-template-columns: minmax(0, 520px);
-  }
-  .fshort__photo {
-    width: min(100%, 240px);
-    margin-inline: auto;
+    grid-template-columns: minmax(0, 480px);
+    gap: 56px;
   }
 }
 .press__item--static {

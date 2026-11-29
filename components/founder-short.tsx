@@ -1,36 +1,52 @@
 import Image from "next/image";
-import { person } from "@/lib/data";
+import { coauthor, person } from "@/lib/data";
 
-// Короткая версия блока о президенте — для страницы книги
+// Короткий блок об авторах — для страницы книги
+const people = [
+  {
+    kicker: "Об авторе",
+    name: person.name,
+    roles: person.roles,
+    photo: person.photo,
+    focus: "50% 50%",
+    text: "Президент холдинга Özgerim Holding и венчурный инвестор. Под его руководством холдинг объединяет шесть направлений: хедж-фонды, венчурные инвестиции, недвижимость, строительство, благотворительность и издание книг.",
+  },
+  {
+    kicker: "Об авторе",
+    name: coauthor.name,
+    roles: coauthor.roles,
+    photo: coauthor.photo,
+    focus: "62% 38%",
+    text: coauthor.text,
+  },
+];
+
 export function FounderShort() {
   return (
     <section className="section">
       <div className="wrap fshort">
-        <div className="photo fshort__photo">
-          <Image
-            src={person.photo}
-            width={900}
-            height={1125}
-            alt={`${person.name}, президент Özgerim Holding`}
-            sizes="(max-width: 860px) 60vw, 320px"
-          />
-        </div>
-        <div className="fshort__text">
-          <p className="small">Об авторе</p>
-          <h2 className="h2" style={{ marginTop: 8 }}>
-            {person.name}
-          </h2>
-          <ul className="roles small">
-            {person.roles.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
-          <p className="body" style={{ marginTop: 24 }}>
-            Президент холдинга Özgerim Holding и венчурный инвестор. Под его руководством холдинг
-            объединяет шесть направлений: хедж-фонды, венчурные инвестиции, недвижимость,
-            строительство, благотворительность и издание книг.
-          </p>
-        </div>
+        {people.map((p) => (
+          <article key={p.name} className="fperson">
+            <div className="photo fperson__photo">
+              <Image
+                src={p.photo}
+                width={900}
+                height={1125}
+                alt={p.name}
+                sizes="(max-width: 860px) 80vw, 320px"
+                style={{ objectPosition: p.focus }}
+              />
+            </div>
+            <p className="small">{p.kicker}</p>
+            <h2 className="h2">{p.name}</h2>
+            <ul className="roles small">
+              {p.roles.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+            <p className="body">{p.text}</p>
+          </article>
+        ))}
       </div>
     </section>
   );
