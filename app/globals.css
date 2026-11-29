@@ -1146,3 +1146,101 @@ a:hover .photo img,
 .form__done .body {
   margin-top: 12px;
 }
+
+/* /book: price, delivery and payment */
+.bookhero__price {
+  margin-top: 28px;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.bookhero__price span {
+  display: block;
+  margin-top: 8px;
+  font-size: 1rem;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.78);
+}
+.buy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+.buy__price {
+  margin: 20px 0 12px;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.buy__head .body + .body {
+  margin-top: 8px;
+}
+.buy__pay {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.paycard {
+  width: 100%;
+  max-width: 460px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.paycard__num {
+  margin-top: 12px;
+  font-size: clamp(1.4rem, 3.4vw, 1.9rem);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.paycard__holder {
+  margin-top: 8px;
+  color: var(--text);
+  letter-spacing: 0.06em;
+}
+.paycard__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 0 16px;
+  background: var(--ink);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.12s ease;
+}
+.paycard__copy:hover {
+  background: #0f2a38;
+}
+.paycard__copy:active {
+  transform: translateY(1px);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (max-width: 860px) {
+  .buy {
+    grid-template-columns: 1fr;
+  }
+}
+.buy__pay .pill {
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.buy__pay .pill:hover {
+  background: #eef2f4;
+}

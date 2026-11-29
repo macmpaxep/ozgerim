@@ -99,6 +99,10 @@ export const media = [
   },
 ];
 
+export const bookPrice = "9 900 ₸";
+export const bookPayment = { card: "5357705450689445", holder: "AIBAR ABILOV" };
+export const bookReceiptUrl = `https://wa.me/77753928056?text=${encodeURIComponent("Хочу выслать чек за покупку книги")}`;
+
 export const bookOrderUrl = `https://wa.me/77753928056?text=${encodeURIComponent("Пишу из сайта, как купить книгу?")}`;
 
 export const book = {

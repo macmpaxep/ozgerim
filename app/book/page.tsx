@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { book, bookOrderUrl, company } from "@/lib/data";
+import { book, bookOrderUrl, bookPayment, bookPrice, bookReceiptUrl, company } from "@/lib/data";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Questions } from "@/components/book";
+import { CopyCard } from "@/components/copy-card";
 
 const title = "Книга «Тетрадь в клетку» — Айбар Абилов и Каныш Абилов";
 const description =
@@ -37,6 +38,9 @@ export default function BookPage() {
                 <p className="body bookhero__lead">{book.subtitle}</p>
                 <p className="small bookhero__note">{book.note}</p>
                 <p className="small bookhero__note">Авторы: {book.authors}</p>
+                <p className="bookhero__price">
+                  {bookPrice} <span>· доставка по всему Казахстану</span>
+                </p>
                 <div className="bookhero__cta">
                   <a href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill pill--glass">
                     Заказать книгу
@@ -53,6 +57,25 @@ export default function BookPage() {
                   sizes="(max-width: 860px) 100vw, 480px"
                 />
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="buy" className="section section--soft">
+          <div className="wrap buy">
+            <div className="buy__head">
+              <h2 className="h2">Как купить книгу</h2>
+              <p className="buy__price">{bookPrice}</p>
+              <p className="body">Доставка по всему Казахстану.</p>
+              <p className="body">
+                Переведите {bookPrice} на карту и пришлите чек в WhatsApp.
+              </p>
+            </div>
+            <div className="buy__pay">
+              <CopyCard card={bookPayment.card} holder={bookPayment.holder} />
+              <a href={bookReceiptUrl} target="_blank" rel="noopener noreferrer" className="pill">
+                Выслать чек
+              </a>
             </div>
           </div>
         </section>
