@@ -1291,6 +1291,18 @@ a:hover .photo img,
 .fperson .body {
   margin-top: 16px;
 }
+@media (min-width: 861px) {
+  .fperson .body {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+.bookend__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
 @media (max-width: 860px) {
   .fshort {
     grid-template-columns: minmax(0, 480px);

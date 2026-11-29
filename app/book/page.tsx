@@ -99,9 +99,14 @@ export default function BookPage() {
           <div className="wrap bookend">
             <h2 className="h2">Хотите прочитать «Тетрадь в клетку»?</h2>
             <p className="body">Напишите нам в WhatsApp — подскажем, как купить книгу.</p>
-            <a href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
-              Заказать книгу
-            </a>
+            <div className="bookend__actions">
+              <a href={bookOrderUrl} target="_blank" rel="noopener noreferrer" className="pill">
+                Заказать книгу
+              </a>
+              <a href="#buy" className="pill">
+                Оплатить переводом
+              </a>
+            </div>
           </div>
         </section>
       </main>
